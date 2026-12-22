@@ -1,0 +1,20 @@
+{
+  "schema": "lbal-fast-v0.8",
+  "engine": "2972064211de78cbf37865f4f364b6babe6fc264f944d7d6d318298d17c0932c",
+  "sources": {
+    "start": {
+      "path": "runs/real/g006644_v0021/model.json",
+      "sha256": "81a130035e90554f811060aa8dc72c2ef98074bcd71c1ce57b06c1c1b6cdba10",
+      "engine": "115676ae83c33f9ac3b1b4396b27cafdf2e1089f956a330ed7c740f8309e08b3",
+      "generation": 6644,
+      "version": 21
+    },
+    "prior": {
+      "path": "baselines/prior.json",
+      "sha256": "694cb882e2caccaf1d56018ab41438b902660d56ab5295a203d7bb55dd1e00b1",
+      "engine": "115676ae83c33f9ac3b1b4396b27cafdf2e1089f956a330ed7c740f8309e08b3",
+      "generation": 0,
+      "version": 0
+    }
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "actions": 1299,
+  "menus": 1196,
+  "changed": 9,
+  "first_symbol_per_turn": {
+    "n": 725,
+    "mae": 36.95930528566731,
+    "simple_mae": 57.71128407224958,
+    "bias": -13.213961423399601,
+    "brier": 0.017917284626547673,
+    "success": 708
+  },
+  "final": {
+    "n": 105,
+    "mae": 14.709674139958016,
+    "simple_mae": 16.60090702947846,
+    "bias": -7.745700616753005,
+    "brier": 0.005817665860614027,
+    "success": 103
+  },
+  "by_run": {
+    "244": {
+      "n": 86,
+      "mae": 66.05668810959504,
+      "simple_mae": 103.03654485049833,
+      "bias": -44.30194697908473,
+      "brier": 0.013845131331892259,
+      "success": 86
+    },
+    "245": {
+      "n": 86,
+      "mae": 33.140595941546266,
+      "simple_mae": 37.55215946843853,
+      "bias": 6.9396267190600165,
+      "brier": 0.0005970218755515843,
+      "success": 86
+    },
+    "246": {
+      "n": 86,
+      "mae": 40.76497706705544,
+      "simple_mae": 67.9735880398671,
+      "bias": -1.9855369708522261,
+      "brier": 0.00041860822620991625,
+      "success": 86
+    },
+    "247": {
+      "n": 86,
+      "mae": 26.204852731131872,
+      "simple_mae": 53.679401993355484,
+      "bias": 1.637709493521865,
+      "brier": 0.00027039828180444814,
+      "success": 86
+    },
+    "248": {
+      "n": 86,
+      "mae": 25.350552526268483,
+      "simple_mae": 38.710908084163904,
+      "bias": 11.289663516746813,
+      "brier": 0.00010169767658969384,
+      "success": 86
+    },
+    "249": {
+      "n": 86,
+      "mae": 29.309337677440638,
+      "simple_mae": 47.4687430786268,
+      "bias": -21.33138249519019,
+      "brier": 0.09324506835220353,
+      "success": 86
+    },
+    "250": {
+      "n": 18,
+      "mae": 7.513819876602734,
+      "simple_mae": 21.778174603174605,
+      "bias": 1.1900897256580742,
+      "brier": 0.00012530882848745561,
+      "success": 18
+    },
+    "251": {
+      "n": 86,
+      "mae": 65.70214941770227,
+      "simple_mae": 86.52120708748616,
+      "bias": -56.70492962286412,
+      "brier": 0.0018715452115542484,
+      "success": 86
+    },
+    "252": {
+      "n": 48,
+      "mae": 15.611381036709403,
+      "simple_mae": 33.805059523809526,
+      "bias": -0.9737874211381663,
+      "brier": 0.07224404207728517,
+      "success": 40
+    },
+    "253": {
+      "n": 57,
+      "mae": 22.270071685688787,
+      "simple_mae": 42.47318295739349,
+      "bias": -10.026620450648124,
+      "brier": 0.0005264433934265148,
+      "success": 48
+    }
+  },
+  "examples": {
+    "249.90": [
+      {
+        "original": {
+          "type": "take",
+          "slot": 2,
+          "name": "ricky_the_banana_essence"
+        },
+        "advice": {
+          "type": "take",
+          "slot": 2,
+          "name": "ricky_the_banana_essence",
+          "score": 1.0384916141047,
+          "credit": 0.618715399890692,
+          "base": 0.419776214214006,
+          "ev_bonus": 0,
+          "reason": "",
+          "cash_ev": null
+        },
+        "context": {
+          "samples": 8,
+          "days": 10,
+          "net": 81.2857142857143,
+          "margin": -84.1428571428571,
+          "prob": 0,
+          "boss": true,
+          "cash_only": true,
+          "ready": false
+        }
+      },
+      {
+        "original": {
+          "type": "take",
+          "slot": 0,
+          "name": "eldritch_beast"
+        },
+        "advice": {
+          "type": "take",
+          "slot": 0,
+          "name": "eldritch_beast",
+          "score": 2.71370030009376,
+          "credit": 0.640777591354186,
+          "base": 2.07292270873958,
+          "ev_bonus": 0,
+          "reason": "",
+          "cash_ev": null
+        },
+        "context": {
+          "samples": 8,
+          "days": 10,
+          "net": 81.2857142857143,
+          "margin": -84.1428571428571,
+          "prob": 0,
+          "boss": true,
+          "cash_only": true,
+          "ready": false
+        }
+      },
+      {
+        "original": {
+          "type": "take",
+          "slot": 2,
+          "name": "nori_the_rabbit"
+        },
+        "advice": {
+          "type": "take",
+          "slot": 2,
+          "name": "nori_the_rabbit",
+          "score": 1.53113565507912,
+          "credit": 0.320169388154485,
+          "base": 1.21096626692463,
+          "ev_bonus": 0,
+          "reason": "",
+          "cash_ev": null
+        },
+        "context": {
+          "samples": 8,
+          "days": 10,
+          "net": 81.2857142857143,
+          "margin": -83.1428571428571,
+          "prob": 0,
+          "boss": true,
+          "cash_only": true,
+          "ready": false
+        }
+      }
+    ],
+    "252.43": [
+      {
+        "original": {
+          "type": "skip"
+        },
+        "advice": {
+          "type": "take",
+          "slot": 1,
+          "name": "d3",
+          "score": 0.301325227574388,
+          "credit": -0.926957454235937,
+          "base": -1.30505065152301,
+          "ev_bonus": 2.53333333333333,
+          "reason": "dice",
+          "cash_ev": 12.6666666666667
+        },
+        "context": {
+          "samples": 8,
+          "days": 1,
+          "net": 52.3162660587325,
+          "margin": 34.3162660587325,
+          "prob": 0.99,
+          "boss": false,
+          "cash_only": false,
+          "ready": true
+        }
+      }
+    ],
+    "252.44": [
+      {
+        "original": {
+          "type": "take",
+          "slot": 0,
+          "name": "item_capsule"
+        },
+        "advice": {
+          "type": "take",
+          "slot": 0,
+          "name": "item_capsule",
+          "score": 1.99049828252228,
+          "credit": 0.397900584238191,
+          "base": 1.59259769828409,
+          "ev_bonus": 0,
+          "reason": "",
+          "cash_ev": null
+        },
+        "context": {
+          "samples": 8,
+          "days": 8,
+          "net": 52.6771767383025,
+          "margin": 8.41741390642005,
+          "prob": 0.515438621101617,
+          "boss": false,
+          "cash_only": false,
+          "ready": true
+        }
+      },
+      {
+        "original": {
+          "type": "take",
+          "slot": 1,
+          "name": "lime_pepper"
+        },
+        "advice": {
+          "type": "take",
+          "slot": 1,
+          "name": "lime_pepper",
+          "score": 0.626903282280603,
+          "credit": -0.166576147026359,
+          "base": 0.793479429306962,
+          "ev_bonus": 0,
+          "reason": "",
+          "cash_ev": null
+        },
+        "context": {
+          "samples": 8,
+          "days": 8,
+          "net": 52.8206494719417,
+          "margin": 10.5651957755333,
+          "prob": 0.529909497174883,
+          "boss": false,
+          "cash_only": false,
+          "ready": true
+        }
+      },
+      {
+        "original": {
+          "type": "remove",
+          "slot": 13,
+          "name": "gambler"
+        },
+        "advice": {
+          "type": "remove",
+          "slot": 6,
+          "name": "cherry",
+          "score": 2.08096571709839,
+          "credit": 0,
+          "base": 2.08096571709839,
+          "ev_bonus": 0,
+          "reason": "",
+          "cash_ev": null
+        },
+        "context": {
+          "samples": 8,
+          "days": 8,
+          "net": 53.1761988810513,
+          "margin": 13.4095910484105,
+          "prob": 0.553362355561437,
+          "boss": false,
+          "cash_only": false,
+          "ready": true
+        }
+      }
+    ]
+  }
+}

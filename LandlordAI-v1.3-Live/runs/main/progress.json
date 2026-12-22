@@ -1,0 +1,51 @@
+{
+  "method": "mean",
+  "accepted": false,
+  "screen_count": 5,
+  "gate_runs": 16384,
+  "baseline": 0.363037109375,
+  "candidate": 0.3597412109375,
+  "paired": {
+    "gain": 594,
+    "loss": 648,
+    "delta": -0.0032958984375,
+    "se": 0.0021509137369788147,
+    "interval95": [
+      -0.007511689361978477,
+      0.0009198924869784769
+    ]
+  },
+  "stress_delta": -0.00341796875,
+  "stress_pair": {
+    "gain": 268,
+    "loss": 296,
+    "delta": -0.00341796875,
+    "se": 0.0028989402696167304,
+    "interval95": [
+      -0.009099891678448793,
+      0.0022639541784487916
+    ]
+  },
+  "train_best": 0.34375,
+  "train_first": 100001516000000,
+  "select_first": 100001517000000,
+  "gate_first": 100001518000000,
+  "interventions": 18904,
+  "credit_total": 7187137,
+  "generation": 379,
+  "version": 0,
+  "episodes": 45220545,
+  "seconds": 2369.2650802008575,
+  "updated": "2026-12-19 02:01:05",
+  "speed": 19086.31726263672,
+  "total": null,
+  "state": "running",
+  "note": "继续使用当前策略。",
+  "threads": 8,
+  "pid": 22824,
+  "mode": "continuous",
+  "duration_seconds": null,
+  "scheduled_end": null,
+  "awake": true,
+  "remaining_seconds": null
+}

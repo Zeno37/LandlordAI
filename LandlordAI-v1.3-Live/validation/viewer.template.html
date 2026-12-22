@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>幸运房东 · 交租期望与选牌</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f4f1;color:#142e2c;font:15px/1.6 "Microsoft YaHei UI",sans-serif;margin:0;font-variant-numeric:tabular-nums} main{width:min(1100px,94%);margin:30px auto} header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1,h2,p{margin:0} h1{font-size:26px;line-height:1.4}h2{font-size:17px} small,.note{font-size:13px;color:#526760} .kicker{font-size:12px;color:#217061;letter-spacing:.14em;font-weight:bold}a{color:#176e5c}button,select{padding:8px 12px;background:white;border-radius:8px;color:#183c34;border:1px solid #cedbd4;font:inherit;cursor:pointer}button:hover{background:#e4f5ed}button:disabled{opacity:.5;cursor:default}.teal,button.teal:hover{background:#155345;color:white;border-color:#155345}nav,.foot,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}nav{margin:22px 0 14px}.row{justify-content:flex-start;gap:7px}input{accent-color:#166b58;vertical-align:middle}.hero{padding:20px 24px 24px;color:#fff;background:#123c37;border-radius:16px}.hero small{color:#c2ded6}.metrics{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;margin:18px 0}.metrics>div{padding:0 16px;border-left:1px solid #35625a}.metrics>div:first-child{padding-left:0;border:0}.num{font-size:30px;font-weight:bold;line-height:1.45}.mint{color:#8debc0}.amber{color:#ffd480}.muted{color:#bed8cf}#gauge{height:7px;border-radius:12px;background:#3a655d;overflow:hidden;margin:0 0 9px}#progress{height:100%;background:#8debc0}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:16px 0}.card{background:white;border-radius:15px;border:1px solid #dfE6e1;padding:22px}.pair{display:flex;gap:26px;align-items:center;margin:14px 0}.pair strong{display:block;font-size:21px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;text-align:right;border-bottom:1px solid #eaf0ed}th{font-weight:400;color:#526760;font-size:12px}td:first-child,th:first-child{text-align:left}tr.best{color:#09694e;background:#e3f6e9;font-weight:bold}.callout{margin:14px 0;background:#f4f7f4;border-radius:8px;padding:12px 14px;font-size:14px;overflow-wrap:anywhere}#bars{display:flex;align-items:flex-end;height:129px;gap:8px;border-bottom:1px solid #bdcdc7;padding-top:20px;margin:14px 3px 12px}#bars div{background:#8bbeb1;flex:1;position:relative;border-radius:5px 5px 0 0;text-align:center}#bars span{position:absolute;top:-24px;left:0;right:0;font-size:13px}#bars div:last-child{background:#207b67}.track{width:100%;margin:10px 0}footer{padding:12px 0 16px}.stat{display:flex;gap:30px;flex-wrap:wrap;margin:12px 0} .stat b{display:block;font-size:19px}.tag{padding:4px 10px;border-radius:50px;font-size:13px;background:#266456;color:#e5fff2} .scroll{max-height:370px;overflow:auto}.nowrap{white-space:nowrap}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;gap:14px}.metrics>div:nth-child(3){border:0;padding:0}.num{font-size:22px}header{flex-wrap:wrap}.card,.hero{padding:16px}main{margin:18px auto}td,th{padding:6px}#step{max-width:68vw}h1{font-size:22px} button,select{font-size:14px;padding:7px 9px}}
+</style><main>
+<header><div><div class="kicker">幸运房东　/　20 楼　/　V0.8</div><h1>交租期望与选牌复盘</h1></div><span class="note">10 局原版历史记录　·　新算法同盘重算</span></header>
+<nav><div class="row"><select id="game" aria-label="局号"></select><select id="step" aria-label="决策"></select><label><input type="checkbox" id="diff">仅看建议变化</label></div>
+<div class="row"><button id="prev">← 上一步</button><button class="teal" id="next">下一步 →</button></div></nav>
+<div class="hero">
+<div class="foot"><span id="heading"></span><span id="phase" class="tag"></span></div>
+<div class="metrics"><div><small>余额 / 本期租金</small><div id="rent" class="num"></div></div><div><small>预计每转净赚</small><div id="net" class="num"></div></div><div><small id="marginTip">预计交租后余缺</small><div id="margin" class="num"></div></div><div><small id="probTip">本期交租概率估计</small><div id="prob" class="num mint"></div></div></div>
+<div id="gauge"><div id="progress"></div></div>
+<small id="explain"></small></div>
+<section class="grid"><article class="card"><h2>同一盘面，两个选择</h2>
+<div class="pair"><div><small>原局实际操作</small><strong id="old"></strong></div><span>→</span><div><small>v0.8 建议</small><strong id="new" style="color:#16765b"></strong></div></div>
+<div class="scroll"><table><thead><tr><th>可选动作</th><th>局部收益估计</th><th>策略调整</th><th>总分</th></tr></thead><tbody id="opts"></tbody></table></div>
+<div class="callout" id="why"></div>
+<small>策略总分用于排序。金币列只估算能单独量化的部分，破折号代表未估算。管理界面最多展示前 6 项。</small></article>
+<article class="card"><h2>最近的单转毛收入</h2><div id="bars"></div><div class="foot note"><span id="hist"></span><span>最近一转 →</span></div>
+<div class="stat" id="inventory"></div><p class="note">每次重算只读取当时可见的盘面信息。翻到下一步会回到原局的历史轨迹，不能由此推断改选后的胜负。</p>
+<div class="callout"><b>跳到关键选择</b><div class="row" style="margin-top:9px"><button onclick="jump(252,43)">赌徒和三面骰</button><button onclick="jump(249,90)">咖啡精华</button><button onclick="jump(250,36)">交租推迟</button></div></div></article></section>
+<div class="card"><div class="foot"><b>本局记录</b><span id="position"></span></div><input class="track" id="seek" type="range" min="0" aria-label="决策序号"><div class="note" id="tip"></div></div>
+<footer class="note">独立模拟，标准组 50,000 局胜率 36.49% → 36.87%，压力组 50,000 局 27.43% → 27.73%。原版十局的 725 个可比时点中，到期余额平均绝对误差约 37 金，平均低估 13.2 金。概率来自模拟，未在原版校准。<br><a href="validation/十局同盘重算.csv">逐步重算 CSV</a>　<a href="validation/交租预测误差.csv">到期余额核对</a>　<a href="手玩顾问.md">手玩说明</a></footer>
+</main><script>
+const data=__DATA__, names=__NAMES__;
+const $=id=>document.getElementById(id), set=(id,v)=>$(id).textContent=v;
+const phases={symbol:'符号',item:'物品',essence:'精华',manage:'管理'};
+function label(x){return names[x]||({pass:'保留',skip:'跳过',reroll:'重投'})[x]||x}
+let choices=[],pos=0;
+function describe(x,p){
+ if(p==='symbol' && x==='reroll')return '重投';
+ if(p!=='manage'||x==='pass')return label(x);
+ return (['piggy_bank','swear_jar','lockpick','egg_carton','coin_on_a_string','grave_robber','shedding_season','fish_bowl','guillotine'].includes(x)?'切换':'移除')+label(x)
+}
+function option(v,t){return new Option(t,v)}
+function resetGames(){
+ $('game').replaceChildren(...[...new Set(data.filter(q=>!$('diff').checked||q.changed).map(q=>q.id))].map(i=>option(i,'第 '+i+' 局')))
+}
+function selectGame(t=0){
+ choices=data.filter(d=>d.id===+$('game').value&&(!$('diff').checked||d.changed));
+ $('step').replaceChildren(...choices.map((d,i)=>option(i,(i+1)+'　·　第 '+d.t+' 转　'+phases[d.phase]+(d.changed?'  ●':''))));
+ $('seek').max=choices.length-1;go(t?Math.max(0,choices.findIndex(d=>d.t===t)):0)
+}
+function jump(g,t){$('diff').checked=false;resetGames();$('game').value=g;selectGame(t)}
+function go(i){
+ pos=Math.max(0,Math.min(i,choices.length-1));
+ $('step').value=pos;$('seek').value=pos;
+ $('prev').disabled=pos===0;$('next').disabled=pos===choices.length-1;
+ const q=choices[pos],f=q.f,ok=f.ready||f.cash_only;
+ set('heading','第 '+q.id+' 局　/　第 '+q.t+' 转　·　还剩 '+f.days+' 转');
+ set('phase',phases[q.phase]+(q.changed?'　建议有变化':'　建议相同'));
+ set('position',(pos+1)+' / '+choices.length);
+ set('rent',q.coins+' / '+q.rent);
+ set('net',ok?f.net.toFixed(1)+' 金':'—');
+ set('marginTip',f.boss?'若仍需交租，预计余缺':'预计交租后余缺');
+ set('margin',ok?(f.margin>=0?'余 ':'差 ')+Math.abs(f.margin).toFixed(1)+' 金':'—');
+ $('margin').className='num '+(f.margin<0?'amber':'mint');
+ set('probTip',f.boss?'房东剩余体力':'本期交租概率估计');
+ set('prob',f.boss?q.hp:(f.ready?Math.round(f.prob*100)+'%':'—'));
+ $('gauge').hidden=!f.ready;$('progress').style.width=(f.prob*100)+'%';
+ set('explain',f.boss?'房东战可以提前结束。按近期收入粗估余额，不提供胜率或交租概率。':f.ready?'按当前库存、近期收入和剩余转数估算，不含手动兑现。交租概率仅反映这一期。':'当前可用收入记录少于 4 转，暂不估算。');
+ set('old',describe(q.old,q.phase));set('new',describe(q.best,q.phase));
+ $('opts').replaceChildren();
+ const sorted=q.opts.slice().sort((a,b)=>b.score-a.score);
+ const fmt=(x,n)=>(x>0?'+':'')+x.toFixed(n);
+ for(const [idx,r] of sorted.entries()){
+   let tr=document.createElement('tr');
+   if(idx===0)tr.className='best';
+   for(let v of [describe(r.name||r.type,q.phase),r.cash_ev==null?'—':fmt(r.cash_ev,1)+' 金',r.ev_bonus?fmt(r.ev_bonus,2):'—',fmt(r.score,2)]){
+     let td=document.createElement('td');td.textContent=v;tr.append(td)
+   }
+   $('opts').append(tr)
+ }
+ const dice=q.opts.find(x=>x.reason==='dice'), coffee=q.opts.find(x=>x.name==='coffee_essence'), slow=q.opts.find(x=>x.reason==='slow');
+ let reason=q.changed?'输入修正或局面估值改变了原有排序。':'该盘面下，新旧策略的首选一致。';
+ if(dice&&q.phase==='symbol')reason='赌徒已积累收益。骰子与赌徒需要同时上盘，且骰子掷出 1 才有机会兑现。表中只计额外兑现机会的期望值。';
+ if(q.phase==='manage'&&q.old==='gambler')reason='直接移除赌徒无法兑现积累。新策略保留赌徒，并重新比较其他可移除目标。';
+ if(slow&&!dice)reason='慢热符号在本期内难以回本，还可能占用其他符号的上盘机会。';
+ if(coffee&&f.margin<0&&coffee.cash_ev>-f.margin)reason='若仍需交租，咖啡精华多出的两转有机会补足缺口。收益估算单独展示，未强制覆盖总分。';
+ set('why',reason);
+ $('bars').replaceChildren();let top=Math.max(1,...q.recent);
+ for(let y of q.recent){const b=document.createElement('div');b.style.height=Math.max(3,100*y/top)+'%';let v=document.createElement('span');v.textContent=y;b.append(v);$('bars').append(b)}
+ set('hist','最近 '+q.recent.length+' 转　·　均值 '+(q.recent.reduce((a,b)=>a+b,0)/Math.max(1,q.recent.length)).toFixed(1)+' 金');
+ $('inventory').replaceChildren();
+ for(let [k,v] of [['库存',q.n],['重投代币',q.roll],['移除代币',q.remove]]){let z=document.createElement('div');let h=document.createElement('small');h.textContent=k;let b=document.createElement('b');b.textContent=v;z.append(h,b);$('inventory').append(z)}
+ set('tip','● 表示建议变化。同一转可有多个选择。可用方向键逐步查看。')
+}
+$('game').onchange=()=>selectGame();$('step').onchange=e=>go(+e.target.value);$('seek').oninput=e=>go(+e.target.value);
+$('prev').onclick=()=>go(pos-1);$('next').onclick=()=>go(pos+1);
+$('diff').onchange=()=>{const old=+$('game').value;resetGames();if([...$('game').options].some(o=>+o.value===old))$('game').value=old;selectGame()};
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(pos+(e.key==='ArrowLeft'?-1:1))}});
+jump(252,43);
+</script></html>

@@ -1,0 +1,2 @@
+# Keep every file byte for byte (no line-ending conversion): the .cmd launchers and the guide need CRLF.
+* -text
